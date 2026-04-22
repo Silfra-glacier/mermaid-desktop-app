@@ -1,0 +1,58 @@
+{
+  "name": "mermaid-exporter",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "electron:dev": "electron .",
+    "copy-monaco": "xcopy /E /I /Y node_modules\\monaco-editor\\min\\vs public\\monaco-vs",
+    "electron:build": "pnpm copy-monaco && pnpm build && electron-builder"
+  },
+  "build": {
+    "appId": "com.mermaid.exporter",
+    "productName": "MermaidExporter",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "main.js",
+      "preload.js",
+      "public/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "public/4noit-wbacu-001.ico",
+      "signingHashAlgorithms": [],
+      "target": [
+        "portable"
+      ]
+    }
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "lucide-react": "^0.545.0",
+    "mermaid": "^11.12.0",
+    "monaco-editor": "^0.54.0",
+    "next": "15.5.5",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "electron": "^41.2.2",
+    "electron-builder": "^26.8.1",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.5",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
